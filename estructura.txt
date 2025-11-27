@@ -1,0 +1,73 @@
+sistema-asistencia
+├─ frontend/
+│   └─ src/app/
+│   	├─ app/
+│       ├─ components/
+│       │  ├─ lista-empleados   //por ahora vacio sin implementar
+│       │  │   ├─ lista-empleados.html
+│       │  │   └─ lista-empleadost.ts
+│       │  ├─ formulario-empleado   //por ahora vacio sin implementar
+│       │  │  ├─ formulario-empleado.html
+│       │  │  └─ formulario-empleado.ts
+│       │  ├─ registro-asistencia   
+│       │  │  ├─ registro-asistencia.html
+│       │  │  └─ registro-asistencia.ts
+│       │  ├─ lista-asistencias   
+│       │  │  ├─ lista-asistencias.html
+│       │  │  └─ lista-asistencias.ts
+│       │  └─ dashboard-admin
+│       │     ├─ dashboard-admin.html
+│       │     └─ dashboard-admin.ts
+│       ├─ model
+│       │  ├─ empleado.ts 
+│       │  └─ empleado.ts
+│       ├─ service
+│       │  ├─ asistencia-service.ts
+│       │  └─ empleado-service.ts 
+│       │        
+│       ├── app.html
+│       ├── app.routes.ts
+│       └── app.ts
+│    
+│    
+│    
+│     
+└── Backend             # ⭐ Backend Spring Boot
+       ├── src/main/java/
+       ├── com/rodriguez/semana14/
+       │   ├── controller
+       │   │   ├── EmpleadoController.java 
+       │   │   └── AsistenciaController.java 
+       │   ├── model
+       │   │   ├── entity
+       │   │   │     └── Asistencia.java
+       │   │   │     └── Empleado.java
+       │   │   ├── repository
+       │   │   │     └── AsistenciaRepository.java
+       │   │   │     └── EmpleadoRepository.java
+       │   │   └──service
+       │   │        ├── AsistenciaService.java
+       │   │        ├── AsistenciaServiceImpl.java
+       │   │        ├── EmpleadoService.java
+       │   │        └── EmpleadoServiceImpl.java
+       │   └── Semana14Application.java
+       └── GlobalExceptionHandler.java 
+
+
+
+DATABASE
+
+PASOS Backend
+1. Entidad
+2. repository
+3. service
+4. ServiceImpl
+5. controller
+
+
+
+PASO Frontend
+1. model
+2. service
+3. component
+4. rutas  EN APP

@@ -1,0 +1,10 @@
+/* Estilos opcionales - Bootstrap ya cubre la mayoría */
+.table-responsive {
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.badge {
+  font-size: 0.8em;
+  padding: 0.4em 0.6em;
+}

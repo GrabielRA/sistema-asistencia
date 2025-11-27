@@ -1,0 +1,119 @@
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header bg-primary text-white">
+          <div class="d-flex justify-content-between align-items-center">
+            <h3>🏠 Dashboard - Control de Asistencias</h3>
+            <button class="btn btn-light btn-sm" (click)="refrescar()">
+              🔄 Actualizar
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          
+          <!-- FECHA ACTUAL -->
+          <div class="row mb-2">
+            <div class="col-12 text-center">
+              <h5>📅 {{ getFechaFormateada() }}</h5>
+            </div>
+          </div>
+
+          <!-- ESTADÍSTICAS -->
+          <div class="row ">
+            <div class="col-md-3 mb-3 ">
+              <div class="card text-white bg-success">
+                <div class="card-body text-center">
+                  <h4>{{ estadisticas.presentes }}</h4>
+                  <p>✅ Presentes</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card text-white bg-warning">
+                <div class="card-body text-center">
+                  <h4>{{ estadisticas.tardanzas }}</h4>
+                  <p>⚠️ Tardanzas</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card text-white bg-danger">
+                <div class="card-body text-center">
+                  <h4>{{ estadisticas.ausentes }}</h4>
+                  <p>❌ Ausentes</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card text-white bg-info">
+                <div class="card-body text-center">
+                  <h4>{{ estadisticas.totalEmpleados }}</h4>
+                  <p>👥 Total Empleados</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BOTONES DE ACCIÓN -->
+          <div class="row mb-4">
+            <div class="col-12 text-center">
+              <button class="btn btn-primary btn-lg me-3 mb-2" routerLink="/registro-asistencia">
+                📝 Registrar Asistencia
+              </button>
+              <button class="btn btn-secondary btn-lg me-3 mb-2" routerLink="/lista-asistencias">
+                📋 Ver Todas las Asistencias
+              </button>
+              <button class="btn btn-success btn-lg mb-2" routerLink="/empleados">
+                👥 Gestionar Empleados
+              </button>
+            </div>
+          </div>
+
+          <!-- ASISTENCIAS DE HOY -->
+          <div class="row">
+            <div class="col-12">
+              <h5>📊 Asistencias de Hoy</h5>
+              <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>Empleado</th>
+                      <th>Área</th>
+                      <th>Entrada</th>
+                      <th>Salida</th>
+                      <th>Estado</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (asistencia of asistenciasHoy; track asistencia.id) {
+                      <tr>
+                        <td>{{ asistencia.empleado.nombre }} {{ asistencia.empleado.apellido }}</td>
+                        <td>{{ asistencia.empleado.area }}</td>
+                        <td>{{ asistencia.horaEntrada || '--:--' }}</td>
+                        <td>{{ asistencia.horaSalida || '--:--' }}</td>
+                        <td>
+                          <span [class]="getBadgeClass(asistencia.estado)">
+                            {{ asistencia.estado }}
+                          </span>
+                        </td>
+                      </tr>
+                    }
+                    @empty {
+                      <tr>
+                        <td colspan="5" class="text-center text-muted">
+                          No hay asistencias registradas hoy
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,100 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-header bg-primary text-white">
+          <div class="d-flex justify-content-between align-items-center">
+            <h3>⏰ Registro de Asistencia</h3>
+            <button class="btn btn-light btn-sm" routerLink="/dashboard">
+              🏠 Dashboard
+            </button>
+          </div>
+        </div>
+        
+        <div class="card-body">
+          <!-- MENSAJES -->
+          @if (mensaje) {
+            <div class="alert" [class.alert-success]="esExito" [class.alert-danger]="!esExito">
+              {{ mensaje }}
+            </div>
+          }
+
+          <!-- SELECCIÓN DE EMPLEADO -->
+          <div class="mb-4">
+            <label class="form-label fw-bold">Seleccionar Empleado</label>
+            <select class="form-select form-select-lg" [(ngModel)]="empleadoSeleccionadoId" (change)="onEmpleadoChange()">
+              <option value="0">-- Seleccione un empleado --</option>
+              @for (empleado of empleados; track empleado.id) {
+                <option [value]="empleado.id">
+                  {{ empleado.nombre }} {{ empleado.apellido }} - {{ empleado.area }}
+                </option>
+              }
+            </select>
+          </div>
+
+          <!-- INFORMACIÓN DEL EMPLEADO -->
+          @if (empleadoSeleccionado) {
+            <div class="card mb-4">
+              <div class="card-body">
+                <h5 class="card-title">👤 {{ empleadoSeleccionado.nombre }} {{ empleadoSeleccionado.apellido }}</h5>
+                <div class="row">
+                  <div class="col-md-6">
+                    <strong>Área:</strong> {{ empleadoSeleccionado.area }}
+                  </div>
+                  <div class="col-md-6">
+                    <strong>Cargo:</strong> {{ empleadoSeleccionado.cargo }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+
+          <!-- ESTADO ACTUAL -->
+          @if (estadoActual) {
+            <div class="alert alert-info">
+              <strong>Estado actual:</strong> {{ estadoActual }}
+            </div>
+          }
+
+          <!-- HORA ACTUAL -->
+          <div class="text-center mb-4">
+            <div class="fs-5">🕒 Hora actual: {{ getHoraActual() }}</div>
+          </div>
+
+          <!-- BOTONES DE ACCIÓN -->
+          <div class="row text-center">
+            <div class="col-md-6 mb-3">
+              <button class="btn btn-success btn-lg w-100" 
+                      (click)="registrarEntrada()"
+                      [disabled]="!puedeRegistrarEntrada">
+                📝 Registrar Entrada
+              </button>
+              <small class="text-muted">Disponible si no ha registrado entrada hoy</small>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+              <button class="btn btn-warning btn-lg w-100" 
+                      (click)="registrarSalida()"
+                      [disabled]="!puedeRegistrarSalida">
+                🏠 Registrar Salida
+              </button>
+              <small class="text-muted">Disponible si ya registró entrada pero no salida</small>
+            </div>
+          </div>
+
+          <!-- INFORMACIÓN ADICIONAL -->
+          <div class="mt-4 p-3 bg-light rounded">
+            <h6>💡 Información:</h6>
+            <ul class="mb-0">
+              <li><strong>Presente:</strong> Entrada antes de las 8:30 AM</li>
+              <li><strong>Tardanza:</strong> Entrada después de las 8:30 AM</li>
+              <li><strong>Ausente:</strong> Sin registro de entrada</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+

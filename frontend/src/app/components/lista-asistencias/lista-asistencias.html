@@ -1,0 +1,145 @@
+<div class="container mt-4">
+  <div class="card">
+    <div class="card-header bg-primary text-white">
+      <div class="d-flex justify-content-between align-items-center">
+        <h3>📋 Historial de Asistencias</h3>
+        <div>
+          <button class="btn btn-light me-2" routerLink="/dashboard">
+            🏠 Dashboard
+          </button>
+          <button class="btn btn-success" routerLink="/registro-asistencia">
+            ⏰ Registrar Asistencia
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card-body">
+      <!-- FILTROS -->
+      <div class="row mb-4">
+        <div class="col-md-3">
+          <label class="form-label">Fecha</label>
+          <input type="date" class="form-control" 
+                 [(ngModel)]="filtroFecha" (change)="aplicarFiltros()">
+        </div>
+        
+        <div class="col-md-3">
+          <label class="form-label">Empleado</label>
+          <select class="form-select" 
+                  [(ngModel)]="filtroEmpleadoId" (change)="aplicarFiltros()">
+            <option value="0">Todos los empleados</option>
+            @for (empleado of empleados; track empleado.id) {
+              <option [value]="empleado.id">
+                {{ empleado.nombre }} {{ empleado.apellido }}
+              </option>
+            }
+          </select>
+        </div>
+        
+        <div class="col-md-3">
+          <label class="form-label">Estado</label>
+          <select class="form-select" 
+                  [(ngModel)]="filtroEstado" (change)="aplicarFiltros()">
+            <option value="">Todos los estados</option>
+            <option value="PRESENTE">Presente</option>
+            <option value="TARDANZA">Tardanza</option>
+            <option value="AUSENTE">Ausente</option>
+          </select>
+        </div>
+        
+        <div class="col-md-3 d-flex align-items-end">
+          <button class="btn btn-outline-secondary w-100" (click)="limpiarFiltros()">
+            🗑️ Limpiar Filtros
+          </button>
+        </div>
+      </div>
+
+      <!-- ESTADÍSTICAS DE FILTROS -->
+      <div class="row mb-3">
+        <div class="col-12">
+          <div class="alert alert-info">
+            <strong>Resultados:</strong> 
+            {{ asistenciasFiltradas.length }} de {{ asistencias.length }} registros
+          </div>
+        </div>
+      </div>
+
+      <!-- TABLA DE ASISTENCIAS -->
+      <div class="table-responsive">
+        <table class="table table-striped table-hover">
+          <thead class="table-dark">
+            <tr>
+              <th>Fecha</th>
+              <th>Empleado</th>
+              <th>Área</th>
+              <th>Entrada</th>
+              <th>Salida</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (asistencia of asistenciasPaginadas; track asistencia.id) {
+              <tr>
+                <td>{{ formatearFecha(asistencia.fecha) }}</td>
+                <td>
+                  <strong>{{ asistencia.empleado.nombre }} {{ asistencia.empleado.apellido }}</strong>
+                </td>
+                <td>{{ asistencia.empleado.area }}</td>
+                <td>{{ formatearHora(asistencia.horaEntrada) }}</td>
+                <td>{{ formatearHora(asistencia.horaSalida) }}</td>
+                <td>
+                  <span [class]="getBadgeClass(asistencia.estado)">
+                    {{ asistencia.estado }}
+                  </span>
+                </td>
+              </tr>
+            }
+            @empty {
+              <tr>
+                <td colspan="6" class="text-center text-muted">
+                  No se encontraron asistencias
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+<!-- PAGINACIÓN -->
+@if (totalPaginas > 1) {
+  <div class="d-flex justify-content-between align-items-center mt-3">
+    <div>
+      Mostrando {{ getRangoInicio() }} - {{ getRangoFin() }} 
+      de {{ asistenciasFiltradas.length }} registros
+    </div>
+    
+    <nav>
+      <ul class="pagination">
+        <li class="page-item" [class.disabled]="paginaActual === 1">
+          <button class="page-link" (click)="cambiarPagina(paginaActual - 1)" 
+                  [disabled]="paginaActual === 1">
+            Anterior
+          </button>
+        </li>
+        
+        @for (pagina of getPaginas(); track pagina) {
+          <li class="page-item" [class.active]="paginaActual === pagina">
+            <button class="page-link" (click)="cambiarPagina(pagina)">
+              {{ pagina }}
+            </button>
+          </li>
+        }
+        
+        <li class="page-item" [class.disabled]="paginaActual === totalPaginas">
+          <button class="page-link" (click)="cambiarPagina(paginaActual + 1)" 
+                  [disabled]="paginaActual === totalPaginas">
+            Siguiente
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </div>
+}
+    </div>
+  </div>
+</div>
